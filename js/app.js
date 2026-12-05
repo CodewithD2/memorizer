@@ -14,6 +14,7 @@ import {
 import { viewPalaces, viewPalace, viewLoci, viewWalk } from './palace.js';
 import { viewGraph } from './graph.js';
 import { viewBackup, backupOverdue, lastBackup } from './backup.js';
+import { viewRecordAll } from './recordall.js';
 
 const speaker = new Speaker();
 const fmtSec = (s) => `${(s || 0).toFixed(1)} ث`;
@@ -48,6 +49,7 @@ async function route(e) {
   if (name === 'walk') return viewWalk(id);
   if (name === 'graph') return viewGraph();
   if (name === 'backup') return viewBackup();
+  if (name === 'record') return viewRecordAll(id);
   if (name === 'tag') return viewLibrary(decodeURIComponent(id || ''));
   return viewLibrary();
 }
@@ -231,6 +233,10 @@ async function viewEditor(id) {
         ${n && !voiceFor(piece.segments[0].text) && piece.segments.some((s) => !s.audioId) ? `
           <div class="notice">🔇 <b>المتصفح ده مفيهوش صوت آلي عربي</b>، فالجمل اللي من غير تسجيل مش هيطلع لها صوت.${NO_VOICE_TIPS}</div>` : ''}
         ${n ? `<p class="hint">${micOk ? 'سجّل صوتك لكل جملة، أو سيبها والتطبيق يقراها بصوت آلي.' : 'التسجيل مش متاح هنا (محتاج https)، التطبيق هيستخدم الصوت الآلي.'} تقدر تعدّل أي جملة أو تدمج جملتين.</p>
+          <div class="recall-box">
+            <button class="btn" data-act="recordAll">🎙 سجّل القطعة كلها مرة واحدة</button>
+            <small>اقرا النص كله مرة، أو ارفع ملف صوتي، والتطبيق يقطّعه جمل عند السكتات.</small>
+          </div>
           <ol class="segs">${piece.segments.map((s, i) => segItem(s, i, n)).join('')}</ol>`
           : '<p class="hint">اكتب النص فوق ودوس «قسّم لجمل».</p>'}
 
@@ -324,6 +330,9 @@ async function viewEditor(id) {
     } else if (act === 'save') {
       if (recording) await stopRecording();
       if (await save()) go('#/');
+    } else if (act === 'recordAll') {
+      if (recording) await stopRecording();
+      if (await save()) go(`#/record/${piece.id}`);
     } else if (act === 'savePractice') {
       if (recording) await stopRecording();
       if (await save()) go(`#/practice/${piece.id}`);

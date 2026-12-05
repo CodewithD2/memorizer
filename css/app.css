@@ -361,3 +361,31 @@ label.check input { width: auto; }
 .bk-status.err { color: var(--bad); }
 .backup-nudge { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; font-size: .9rem; background: color-mix(in srgb, var(--mid) 12%, var(--card)); border: 1px dashed color-mix(in srgb, var(--mid) 50%, transparent); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px; }
 .backup-nudge:hover { border-style: solid; }
+
+/* ───── تسجيل القطعة كلها ───── */
+.recall-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: var(--accent-soft); border-radius: var(--radius); padding: 10px 12px; margin: 8px 0 12px; }
+.recall-box small { color: var(--muted); flex: 1 1 200px; }
+.ra-start { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.ra-start .btn { flex: 1 1 200px; justify-content: center; }
+.ra-prompter { padding-inline-start: 26px; line-height: 2; }
+.ra-prompter li::marker { color: var(--accent); font-weight: 700; }
+.ra-prompter.big { font-size: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; padding-inline-start: 40px; }
+.ra-live { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--bad); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0; }
+.ra-live .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--bad); animation: pulse 1.2s infinite; }
+.ra-live b { font-variant-numeric: tabular-nums; min-width: 3.5em; }
+.ra-live .meter { flex: 1; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.ra-live .meter i { display: block; height: 100%; background: var(--good); transform-origin: right; transform: scaleX(0); transition: transform 60ms linear; }
+.ra-wait { padding: 50px 0; font-size: 1.1rem; }
+.ra-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.ra-tools label { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); flex: 1 1 220px; }
+.ra-tools input[type=range] { flex: 1; }
+.ra-wave { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.ra-wave canvas { display: block; cursor: pointer; touch-action: pan-x; }
+.ra-list { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.ra-seg { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; }
+.ra-seg.playing { border-color: var(--accent); background: var(--accent-soft); }
+.ra-seg .num { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .8rem; }
+.ra-seg .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ra-seg small { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.ra-seg .nudge { display: flex; flex: none; }
+.ra-seg .nudge .btn { padding: 2px 6px; min-height: 30px; }
