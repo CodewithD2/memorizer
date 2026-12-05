@@ -344,3 +344,20 @@ label.check input { width: auto; }
 .dot.due { background: var(--accent); }
 .dot.tag { background: var(--tag); border-radius: 4px; }
 .dot.palace { background: color-mix(in srgb, var(--palace) 25%, var(--card)); border: 2px solid var(--palace); border-radius: 3px; }
+
+/* ───── النسخة الاحتياطية ───── */
+.backup .card { margin-bottom: 12px; }
+.backup .card h2 { margin-bottom: 4px; }
+.backup .meta { margin: 4px 0; }
+.backup .row { margin-top: 10px; }
+.backup label.check { margin-top: 8px; }
+.backup code { direction: ltr; unicode-bidi: embed; }
+.file-btn { display: inline-flex; cursor: pointer; margin-top: 6px; }
+#bkPreview .notice { margin-top: 12px; }
+#bkPreview small { display: block; color: var(--muted); margin-top: 8px; }
+.notice.ok { background: color-mix(in srgb, var(--good) 12%, var(--card)); border-color: color-mix(in srgb, var(--good) 40%, transparent); }
+.bk-status { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+.bk-status:empty { display: none; }
+.bk-status.err { color: var(--bad); }
+.backup-nudge { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; font-size: .9rem; background: color-mix(in srgb, var(--mid) 12%, var(--card)); border: 1px dashed color-mix(in srgb, var(--mid) 50%, transparent); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px; }
+.backup-nudge:hover { border-style: solid; }

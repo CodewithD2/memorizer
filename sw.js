@@ -1,8 +1,8 @@
 // Service worker: يخلّي التطبيق يشتغل من غير نت (الشبكة الأول، ولو مفيش نت من الكاش)
-const CACHE = 'memorizer-v5';
+const CACHE = 'memorizer-v6';
 const ASSETS = [
   './', './index.html', './css/app.css',
-  './js/app.js', './js/db.js', './js/engine.js', './js/audio.js', './js/srs.js', './js/util.js', './js/palace.js', './js/graph.js',
+  './js/app.js', './js/db.js', './js/engine.js', './js/audio.js', './js/srs.js', './js/util.js', './js/palace.js', './js/graph.js', './js/backup.js',
   './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
 ];
 

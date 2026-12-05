@@ -13,6 +13,7 @@ import {
 } from './util.js';
 import { viewPalaces, viewPalace, viewLoci, viewWalk } from './palace.js';
 import { viewGraph } from './graph.js';
+import { viewBackup, backupOverdue, lastBackup } from './backup.js';
 
 const speaker = new Speaker();
 const fmtSec = (s) => `${(s || 0).toFixed(1)} ث`;
@@ -46,6 +47,7 @@ async function route(e) {
   if (name === 'loci') return viewLoci(id);
   if (name === 'walk') return viewWalk(id);
   if (name === 'graph') return viewGraph();
+  if (name === 'backup') return viewBackup();
   if (name === 'tag') return viewLibrary(decodeURIComponent(id || ''));
   return viewLibrary();
 }
@@ -108,6 +110,7 @@ async function viewLibrary(tag = '') {
       <nav class="topnav">
         <a href="#/graph" title="خريطة المواضيع">🕸<span>الخريطة</span></a>
         <a href="#/palaces" title="قصور الذاكرة">🏛<span>القصور</span></a>
+        <a href="#/backup" title="النسخة الاحتياطية">💾<span>نسخة</span></a>
       </nav>
     </header>
     <main class="wrap">
@@ -124,6 +127,8 @@ async function viewLibrary(tag = '') {
         <div class="streak ${st.today ? 'on' : ''}" title="أيام متتالية فيها تدريب أو مراجعة">🔥 <b>${st.count}</b><small>${st.count === 1 ? 'يوم' : st.count === 2 ? 'يومين' : 'أيام'}</small></div>
         ${due.length ? `<a class="btn primary big block" href="#/review/${due[0].id}">🔁 ابدأ المراجعة</a>` : ''}
       </section>` : ''}
+      ${backupOverdue(everything.length, now) ? `
+      <a class="backup-nudge" href="#/backup">💾 <span>${lastBackup() ? 'عدّى أكتر من أسبوع من آخر نسخة احتياطية.' : 'معملتش نسخة احتياطية لسه.'} <b>اعمل واحدة دلوقتي</b> عشان حفظك ميضيعش.</span></a>` : ''}
       <a class="btn ${everything.length ? '' : 'primary'} big block" href="#/new">＋ قطعة جديدة</a>
       ${tags.length ? `
         <div class="tagbar">
