@@ -1,0 +1,178 @@
+{
+  "format": "memorizer-backup",
+  "version": 1,
+  "exportedAt": 1796990400000,
+  "pieces": [
+    {
+      "id": "coursera-ibm-de-m1-ecosystem",
+      "title": "IBM DE · M1 · The modern data ecosystem",
+      "text": "A modern data ecosystem is a network of connected entities that work with data. It includes data sources, enterprise data repositories, business stakeholders, applications, and the tools that tie them together. Data can come in structured, semi-structured or unstructured form. Data is pulled from its sources into a repository, where it is cleaned, organized and kept secure. Users and applications then reach that data for analysis and decisions.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 1"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m1-ecosystem-s1",
+          "text": "A modern data ecosystem is a network of connected entities that work with data."
+        },
+        {
+          "id": "coursera-ibm-de-m1-ecosystem-s2",
+          "text": "It includes data sources, enterprise data repositories, business stakeholders, applications, and the tools that tie them together."
+        },
+        {
+          "id": "coursera-ibm-de-m1-ecosystem-s3",
+          "text": "Data can come in structured, semi-structured or unstructured form."
+        },
+        {
+          "id": "coursera-ibm-de-m1-ecosystem-s4",
+          "text": "Data is pulled from its sources into a repository, where it is cleaned, organized and kept secure."
+        },
+        {
+          "id": "coursera-ibm-de-m1-ecosystem-s5",
+          "text": "Users and applications then reach that data for analysis and decisions."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1796990400000,
+      "updatedAt": 1796990400000
+    },
+    {
+      "id": "coursera-ibm-de-m1-players",
+      "title": "IBM DE · M1 · Key players in the data ecosystem",
+      "text": "Data engineers build and maintain the systems that move, store and serve data. Data analysts clean, query and visualize data to answer questions. Data scientists use statistics and machine learning to build predictive models. Business analysts use that work to decide what the business should do. BI analysts do the same, but focus on the market and other outside forces.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 1"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m1-players-s1",
+          "text": "Data engineers build and maintain the systems that move, store and serve data."
+        },
+        {
+          "id": "coursera-ibm-de-m1-players-s2",
+          "text": "Data analysts clean, query and visualize data to answer questions."
+        },
+        {
+          "id": "coursera-ibm-de-m1-players-s3",
+          "text": "Data scientists use statistics and machine learning to build predictive models."
+        },
+        {
+          "id": "coursera-ibm-de-m1-players-s4",
+          "text": "Business analysts use that work to decide what the business should do."
+        },
+        {
+          "id": "coursera-ibm-de-m1-players-s5",
+          "text": "BI analysts do the same, but focus on the market and other outside forces."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1796990400000,
+      "updatedAt": 1796990400000
+    },
+    {
+      "id": "coursera-ibm-de-m1-what",
+      "title": "IBM DE · M1 · What is data engineering?",
+      "text": "Data engineering makes quality data available for analytics and decisions. Its core tasks are collecting, processing, storing and serving data. Collecting means extracting, integrating and organizing data from many sources. Processing means cleaning, transforming and preparing data so it is usable. Storing means keeping processed data in reliable, scalable repositories. Serving means giving the right users secure access to the data.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 1"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m1-what-s1",
+          "text": "Data engineering makes quality data available for analytics and decisions."
+        },
+        {
+          "id": "coursera-ibm-de-m1-what-s2",
+          "text": "Its core tasks are collecting, processing, storing and serving data."
+        },
+        {
+          "id": "coursera-ibm-de-m1-what-s3",
+          "text": "Collecting means extracting, integrating and organizing data from many sources."
+        },
+        {
+          "id": "coursera-ibm-de-m1-what-s4",
+          "text": "Processing means cleaning, transforming and preparing data so it is usable."
+        },
+        {
+          "id": "coursera-ibm-de-m1-what-s5",
+          "text": "Storing means keeping processed data in reliable, scalable repositories."
+        },
+        {
+          "id": "coursera-ibm-de-m1-what-s6",
+          "text": "Serving means giving the right users secure access to the data."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1796990400000,
+      "updatedAt": 1796990400000
+    },
+    {
+      "id": "coursera-ibm-de-m1-skills",
+      "title": "IBM DE · M1 · Responsibilities and skills of a data engineer",
+      "text": "A data engineer delivers analytics-ready data to the people who use it. Technical skills include operating systems, infrastructure, databases, data warehouses and data pipelines. Languages include SQL for querying, Python for programming, and shell scripting. Big data tools include Hadoop, Hive and Spark. Functional skills include turning business needs into technical specs and following the software development lifecycle. They also own data quality, privacy, security and governance. Soft skills include teamwork, communication and working with stakeholders.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 1"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m1-skills-s1",
+          "text": "A data engineer delivers analytics-ready data to the people who use it."
+        },
+        {
+          "id": "coursera-ibm-de-m1-skills-s2",
+          "text": "Technical skills include operating systems, infrastructure, databases, data warehouses and data pipelines."
+        },
+        {
+          "id": "coursera-ibm-de-m1-skills-s3",
+          "text": "Languages include SQL for querying, Python for programming, and shell scripting."
+        },
+        {
+          "id": "coursera-ibm-de-m1-skills-s4",
+          "text": "Big data tools include Hadoop, Hive and Spark."
+        },
+        {
+          "id": "coursera-ibm-de-m1-skills-s5",
+          "text": "Functional skills include turning business needs into technical specs and following the software development lifecycle."
+        },
+        {
+          "id": "coursera-ibm-de-m1-skills-s6",
+          "text": "They also own data quality, privacy, security and governance."
+        },
+        {
+          "id": "coursera-ibm-de-m1-skills-s7",
+          "text": "Soft skills include teamwork, communication and working with stakeholders."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1796990400000,
+      "updatedAt": 1796990400000
+    }
+  ],
+  "palaces": [],
+  "audio": [],
+  "activity": []
+}
