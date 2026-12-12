@@ -1,0 +1,131 @@
+{
+  "format": "memorizer-backup",
+  "version": 1,
+  "exportedAt": 1797097028286,
+  "pieces": [
+    {
+      "id": "coursera-ibm-de-m1-specializations",
+      "title": "IBM DE · M1 · Specializations in data engineering",
+      "text": "A data warehouse engineer designs and maintains the warehouse and builds the ETL pipelines that feed it. A data architect designs the whole data architecture, including schemas, indexing, partitioning and disaster recovery. A data manager owns data governance, setting policies for data quality, compliance and access control. A database administrator keeps databases running through backups, performance tuning, patches and audit logs. In a hospital, these four roles together keep patient records collected, structured, compliant and always available.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 1"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m1-specializations-s1",
+          "text": "A data warehouse engineer designs and maintains the warehouse and builds the ETL pipelines that feed it."
+        },
+        {
+          "id": "coursera-ibm-de-m1-specializations-s2",
+          "text": "A data architect designs the whole data architecture, including schemas, indexing, partitioning and disaster recovery."
+        },
+        {
+          "id": "coursera-ibm-de-m1-specializations-s3",
+          "text": "A data manager owns data governance, setting policies for data quality, compliance and access control."
+        },
+        {
+          "id": "coursera-ibm-de-m1-specializations-s4",
+          "text": "A database administrator keeps databases running through backups, performance tuning, patches and audit logs."
+        },
+        {
+          "id": "coursera-ibm-de-m1-specializations-s5",
+          "text": "In a hospital, these four roles together keep patient records collected, structured, compliant and always available."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028286,
+      "updatedAt": 1797097028286
+    },
+    {
+      "id": "coursera-ibm-de-m1-evolution",
+      "title": "IBM DE · M1 · How data engineering has evolved",
+      "text": "Twenty years ago, data engineering meant mainly relational databases and data warehouses. Today it also covers NoSQL, big data, cloud services, IoT data and APIs. Businesses now expect data solutions in hours instead of days, so automation has become essential. The cloud offers infrastructure as a service, so engineers build far less from scratch. Engineers now help developers pick data stores that stay secure and reliable over the long term. Data engineers are often called the plumbers of data, keeping it available, consistent, secure and recoverable.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 1"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m1-evolution-s1",
+          "text": "Twenty years ago, data engineering meant mainly relational databases and data warehouses."
+        },
+        {
+          "id": "coursera-ibm-de-m1-evolution-s2",
+          "text": "Today it also covers NoSQL, big data, cloud services, IoT data and APIs."
+        },
+        {
+          "id": "coursera-ibm-de-m1-evolution-s3",
+          "text": "Businesses now expect data solutions in hours instead of days, so automation has become essential."
+        },
+        {
+          "id": "coursera-ibm-de-m1-evolution-s4",
+          "text": "The cloud offers infrastructure as a service, so engineers build far less from scratch."
+        },
+        {
+          "id": "coursera-ibm-de-m1-evolution-s5",
+          "text": "Engineers now help developers pick data stores that stay secure and reliable over the long term."
+        },
+        {
+          "id": "coursera-ibm-de-m1-evolution-s6",
+          "text": "Data engineers are often called the plumbers of data, keeping it available, consistent, secure and recoverable."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028286,
+      "updatedAt": 1797097028286
+    },
+    {
+      "id": "coursera-ibm-de-m1-day-in-life",
+      "title": "IBM DE · M1 · A day in the life of a data engineer",
+      "text": "A shampoo brand wanted a dashboard showing social media sentiment after launching a new product. The data engineer pulled posts through social media APIs and scraped reviews from e-commerce sites and blogs. The raw data landed in temporary storage, where it was explored and checked for problems. A Python program then cleaned and transformed the data and loaded it into the dashboard's database. The next step was a data pipeline that runs ETL continuously, keeping the dashboard close to real time.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 1"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m1-day-in-life-s1",
+          "text": "A shampoo brand wanted a dashboard showing social media sentiment after launching a new product."
+        },
+        {
+          "id": "coursera-ibm-de-m1-day-in-life-s2",
+          "text": "The data engineer pulled posts through social media APIs and scraped reviews from e-commerce sites and blogs."
+        },
+        {
+          "id": "coursera-ibm-de-m1-day-in-life-s3",
+          "text": "The raw data landed in temporary storage, where it was explored and checked for problems."
+        },
+        {
+          "id": "coursera-ibm-de-m1-day-in-life-s4",
+          "text": "A Python program then cleaned and transformed the data and loaded it into the dashboard's database."
+        },
+        {
+          "id": "coursera-ibm-de-m1-day-in-life-s5",
+          "text": "The next step was a data pipeline that runs ETL continuously, keeping the dashboard close to real time."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028286,
+      "updatedAt": 1797097028286
+    }
+  ],
+  "palaces": [],
+  "audio": [],
+  "activity": []
+}

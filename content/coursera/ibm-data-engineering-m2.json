@@ -1,0 +1,811 @@
+{
+  "format": "memorizer-backup",
+  "version": 1,
+  "exportedAt": 1797097028311,
+  "pieces": [
+    {
+      "id": "coursera-ibm-de-m2-ecosystem",
+      "title": "IBM DE · M2 · The data engineering ecosystem",
+      "text": "The data engineering ecosystem includes the infrastructure, tools, frameworks and processes that move and manage data. OLTP repositories handle high volumes of daily transactions, such as banking, ATM and airline bookings. OLAP repositories support complex analysis and include data warehouses, data marts, data lakes and big data stores. Data integration combines data from many sources into one unified view. A data pipeline covers the whole journey of data, using ETL or ELT processes. Data engineers set up and manage the BI and reporting tools that analysts use for dashboards.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-ecosystem-s1",
+          "text": "The data engineering ecosystem includes the infrastructure, tools, frameworks and processes that move and manage data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-ecosystem-s2",
+          "text": "OLTP repositories handle high volumes of daily transactions, such as banking, ATM and airline bookings."
+        },
+        {
+          "id": "coursera-ibm-de-m2-ecosystem-s3",
+          "text": "OLAP repositories support complex analysis and include data warehouses, data marts, data lakes and big data stores."
+        },
+        {
+          "id": "coursera-ibm-de-m2-ecosystem-s4",
+          "text": "Data integration combines data from many sources into one unified view."
+        },
+        {
+          "id": "coursera-ibm-de-m2-ecosystem-s5",
+          "text": "A data pipeline covers the whole journey of data, using ETL or ELT processes."
+        },
+        {
+          "id": "coursera-ibm-de-m2-ecosystem-s6",
+          "text": "Data engineers set up and manage the BI and reporting tools that analysts use for dashboards."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-data-types",
+      "title": "IBM DE · M2 · Types of data",
+      "text": "Structured data follows a clear schema and fits neatly into rows and columns. Sources of structured data include SQL databases, OLTP systems, spreadsheets, online forms and server logs. Semi-structured data has some organization through tags and metadata, but no fixed schema. Emails, XML, JSON and zipped files are common examples of semi-structured data. Unstructured data has no defined structure, like web pages, social media posts, images, video and PDFs. Unstructured data is usually stored in files or in NoSQL databases.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-data-types-s1",
+          "text": "Structured data follows a clear schema and fits neatly into rows and columns."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-types-s2",
+          "text": "Sources of structured data include SQL databases, OLTP systems, spreadsheets, online forms and server logs."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-types-s3",
+          "text": "Semi-structured data has some organization through tags and metadata, but no fixed schema."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-types-s4",
+          "text": "Emails, XML, JSON and zipped files are common examples of semi-structured data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-types-s5",
+          "text": "Unstructured data has no defined structure, like web pages, social media posts, images, video and PDFs."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-types-s6",
+          "text": "Unstructured data is usually stored in files or in NoSQL databases."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-file-formats",
+      "title": "IBM DE · M2 · Common file formats",
+      "text": "Delimited text files like CSV and TSV store one record per line, with values split by a delimiter. TSV is a good choice when the text itself contains commas. XLSX is Excel's open, XML-based format, where a workbook holds several worksheets. XML is a markup language readable by people and machines, with no predefined tags. PDF keeps the same layout on every device and is common for legal and financial documents. JSON is a lightweight, language-independent text format, and most web APIs return data in JSON.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-file-formats-s1",
+          "text": "Delimited text files like CSV and TSV store one record per line, with values split by a delimiter."
+        },
+        {
+          "id": "coursera-ibm-de-m2-file-formats-s2",
+          "text": "TSV is a good choice when the text itself contains commas."
+        },
+        {
+          "id": "coursera-ibm-de-m2-file-formats-s3",
+          "text": "XLSX is Excel's open, XML-based format, where a workbook holds several worksheets."
+        },
+        {
+          "id": "coursera-ibm-de-m2-file-formats-s4",
+          "text": "XML is a markup language readable by people and machines, with no predefined tags."
+        },
+        {
+          "id": "coursera-ibm-de-m2-file-formats-s5",
+          "text": "PDF keeps the same layout on every device and is common for legal and financial documents."
+        },
+        {
+          "id": "coursera-ibm-de-m2-file-formats-s6",
+          "text": "JSON is a lightweight, language-independent text format, and most web APIs return data in JSON."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-data-sources",
+      "title": "IBM DE · M2 · Sources of data",
+      "text": "Internal relational databases, such as sales and CRM systems, are a major source of business data. Flat files, spreadsheets and XML documents provide public or paid datasets from governments and other organizations. APIs and web services supply data such as social media posts, stock prices and postal code lookups. Web scraping extracts data from web pages using tools like BeautifulSoup, Scrapy and Selenium. Data streams from IoT devices, GPS and social media are often timestamped and geo-tagged. Tools like Apache Kafka, Spark Streaming and Storm process these streams in real time.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-data-sources-s1",
+          "text": "Internal relational databases, such as sales and CRM systems, are a major source of business data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-sources-s2",
+          "text": "Flat files, spreadsheets and XML documents provide public or paid datasets from governments and other organizations."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-sources-s3",
+          "text": "APIs and web services supply data such as social media posts, stock prices and postal code lookups."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-sources-s4",
+          "text": "Web scraping extracts data from web pages using tools like BeautifulSoup, Scrapy and Selenium."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-sources-s5",
+          "text": "Data streams from IoT devices, GPS and social media are often timestamped and geo-tagged."
+        },
+        {
+          "id": "coursera-ibm-de-m2-data-sources-s6",
+          "text": "Tools like Apache Kafka, Spark Streaming and Storm process these streams in real time."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-languages",
+      "title": "IBM DE · M2 · Languages for data professionals",
+      "text": "Data professionals should know at least one query language, one programming language and one scripting language. SQL is the standard query language for inserting, updating, deleting and querying relational data. Python is easy to learn and has libraries like Pandas, NumPy, Matplotlib and BeautifulSoup. R is popular for statistics and visualization, and Java powers big data tools like Hadoop and Spark. Unix and Linux shell scripts automate repetitive tasks such as backups, log processing and installations. PowerShell is Microsoft's object-based scripting language and handles JSON, CSV, XML and REST APIs well.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-languages-s1",
+          "text": "Data professionals should know at least one query language, one programming language and one scripting language."
+        },
+        {
+          "id": "coursera-ibm-de-m2-languages-s2",
+          "text": "SQL is the standard query language for inserting, updating, deleting and querying relational data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-languages-s3",
+          "text": "Python is easy to learn and has libraries like Pandas, NumPy, Matplotlib and BeautifulSoup."
+        },
+        {
+          "id": "coursera-ibm-de-m2-languages-s4",
+          "text": "R is popular for statistics and visualization, and Java powers big data tools like Hadoop and Spark."
+        },
+        {
+          "id": "coursera-ibm-de-m2-languages-s5",
+          "text": "Unix and Linux shell scripts automate repetitive tasks such as backups, log processing and installations."
+        },
+        {
+          "id": "coursera-ibm-de-m2-languages-s6",
+          "text": "PowerShell is Microsoft's object-based scripting language and handles JSON, CSV, XML and REST APIs well."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-varied-sources",
+      "title": "IBM DE · M2 · Working with varied data sources",
+      "text": "Moving data once is easy, but moving it continuously with good performance is hard. Relational databases struggle with write-heavy workloads like IoT and social media data. Cassandra and HBase were built for these workloads, based on Google's BigTable design. XML is heavy because of its opening and closing tags, so JSON became the lighter choice. Apache Avro stores data even more efficiently than JSON. Log data is hard to handle because it is unstructured and may need specialized tools.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-varied-sources-s1",
+          "text": "Moving data once is easy, but moving it continuously with good performance is hard."
+        },
+        {
+          "id": "coursera-ibm-de-m2-varied-sources-s2",
+          "text": "Relational databases struggle with write-heavy workloads like IoT and social media data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-varied-sources-s3",
+          "text": "Cassandra and HBase were built for these workloads, based on Google's BigTable design."
+        },
+        {
+          "id": "coursera-ibm-de-m2-varied-sources-s4",
+          "text": "XML is heavy because of its opening and closing tags, so JSON became the lighter choice."
+        },
+        {
+          "id": "coursera-ibm-de-m2-varied-sources-s5",
+          "text": "Apache Avro stores data even more efficiently than JSON."
+        },
+        {
+          "id": "coursera-ibm-de-m2-varied-sources-s6",
+          "text": "Log data is hard to handle because it is unstructured and may need specialized tools."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-metadata",
+      "title": "IBM DE · M2 · Metadata and metadata management",
+      "text": "Metadata is data that describes other data. Technical metadata describes data structures, such as table names, columns and data types, kept in the system catalog. Process metadata records how processes ran, including start and end times, disk usage and data movement. Business metadata describes data in business terms, helping people discover and understand it. A data catalog organizes data for searching and is the foundation of data governance. Data lineage traces where data came from and how it changed, which helps find the cause of errors.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-metadata-s1",
+          "text": "Metadata is data that describes other data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-metadata-s2",
+          "text": "Technical metadata describes data structures, such as table names, columns and data types, kept in the system catalog."
+        },
+        {
+          "id": "coursera-ibm-de-m2-metadata-s3",
+          "text": "Process metadata records how processes ran, including start and end times, disk usage and data movement."
+        },
+        {
+          "id": "coursera-ibm-de-m2-metadata-s4",
+          "text": "Business metadata describes data in business terms, helping people discover and understand it."
+        },
+        {
+          "id": "coursera-ibm-de-m2-metadata-s5",
+          "text": "A data catalog organizes data for searching and is the foundation of data governance."
+        },
+        {
+          "id": "coursera-ibm-de-m2-metadata-s6",
+          "text": "Data lineage traces where data came from and how it changed, which helps find the cause of errors."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-repositories",
+      "title": "IBM DE · M2 · Overview of data repositories",
+      "text": "A data repository is data collected, organized and isolated for business operations or analysis. A database is a collection of data, and a DBMS is the software that manages and queries it. Relational databases store data in tables with a fixed schema and use SQL. NoSQL, meaning not only SQL, is schema-less and was built for scale, variety and speed. A data warehouse is a central store that consolidates data from many sources through ETL for analysis. Big data stores use distributed infrastructure to store and process extremely large datasets.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-repositories-s1",
+          "text": "A data repository is data collected, organized and isolated for business operations or analysis."
+        },
+        {
+          "id": "coursera-ibm-de-m2-repositories-s2",
+          "text": "A database is a collection of data, and a DBMS is the software that manages and queries it."
+        },
+        {
+          "id": "coursera-ibm-de-m2-repositories-s3",
+          "text": "Relational databases store data in tables with a fixed schema and use SQL."
+        },
+        {
+          "id": "coursera-ibm-de-m2-repositories-s4",
+          "text": "NoSQL, meaning not only SQL, is schema-less and was built for scale, variety and speed."
+        },
+        {
+          "id": "coursera-ibm-de-m2-repositories-s5",
+          "text": "A data warehouse is a central store that consolidates data from many sources through ETL for analysis."
+        },
+        {
+          "id": "coursera-ibm-de-m2-repositories-s6",
+          "text": "Big data stores use distributed infrastructure to store and process extremely large datasets."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-rdbms",
+      "title": "IBM DE · M2 · Relational databases",
+      "text": "A relational database organizes data into related tables linked by a common field, like a customer ID. Rows are records, and columns are the attributes of each record. Joins let you combine tables to get new insights while keeping redundancy low. ACID stands for atomicity, consistency, isolation and durability, keeping data correct even after failures. Popular examples are IBM Db2, SQL Server, MySQL, Oracle and PostgreSQL, also offered as cloud services. Relational databases are not suited to semi-structured or unstructured data and have field length limits.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-rdbms-s1",
+          "text": "A relational database organizes data into related tables linked by a common field, like a customer ID."
+        },
+        {
+          "id": "coursera-ibm-de-m2-rdbms-s2",
+          "text": "Rows are records, and columns are the attributes of each record."
+        },
+        {
+          "id": "coursera-ibm-de-m2-rdbms-s3",
+          "text": "Joins let you combine tables to get new insights while keeping redundancy low."
+        },
+        {
+          "id": "coursera-ibm-de-m2-rdbms-s4",
+          "text": "ACID stands for atomicity, consistency, isolation and durability, keeping data correct even after failures."
+        },
+        {
+          "id": "coursera-ibm-de-m2-rdbms-s5",
+          "text": "Popular examples are IBM Db2, SQL Server, MySQL, Oracle and PostgreSQL, also offered as cloud services."
+        },
+        {
+          "id": "coursera-ibm-de-m2-rdbms-s6",
+          "text": "Relational databases are not suited to semi-structured or unstructured data and have field length limits."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-nosql",
+      "title": "IBM DE · M2 · NoSQL databases",
+      "text": "NoSQL databases use flexible schemas instead of traditional rows and columns. Key-value stores like Redis suit session data, user preferences and caching. Document stores like MongoDB suit e-commerce catalogs, medical records and CRM data. Column stores like Cassandra and HBase suit write-heavy, time-series and IoT data. Graph databases like Neo4j suit social networks, fraud detection and recommendations. NoSQL databases scale out across many cheap nodes and data centers, unlike strict relational systems.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-nosql-s1",
+          "text": "NoSQL databases use flexible schemas instead of traditional rows and columns."
+        },
+        {
+          "id": "coursera-ibm-de-m2-nosql-s2",
+          "text": "Key-value stores like Redis suit session data, user preferences and caching."
+        },
+        {
+          "id": "coursera-ibm-de-m2-nosql-s3",
+          "text": "Document stores like MongoDB suit e-commerce catalogs, medical records and CRM data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-nosql-s4",
+          "text": "Column stores like Cassandra and HBase suit write-heavy, time-series and IoT data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-nosql-s5",
+          "text": "Graph databases like Neo4j suit social networks, fraud detection and recommendations."
+        },
+        {
+          "id": "coursera-ibm-de-m2-nosql-s6",
+          "text": "NoSQL databases scale out across many cheap nodes and data centers, unlike strict relational systems."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-warehouses-marts-lakes",
+      "title": "IBM DE · M2 · Data warehouses, data marts and data lakes",
+      "text": "A data warehouse is a single source of truth holding cleaned current and historical data. Its three-tier architecture has database servers at the bottom, an OLAP server in the middle and clients on top. A data mart is a subset of a warehouse built for one department, like sales or finance. Data marts can be dependent on a warehouse, independent of it, or a hybrid of both. A data lake stores all types of data in their native format without a predefined schema. A well-run data lake keeps data classified and protected, so it does not become a dumping ground.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-warehouses-marts-lakes-s1",
+          "text": "A data warehouse is a single source of truth holding cleaned current and historical data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-warehouses-marts-lakes-s2",
+          "text": "Its three-tier architecture has database servers at the bottom, an OLAP server in the middle and clients on top."
+        },
+        {
+          "id": "coursera-ibm-de-m2-warehouses-marts-lakes-s3",
+          "text": "A data mart is a subset of a warehouse built for one department, like sales or finance."
+        },
+        {
+          "id": "coursera-ibm-de-m2-warehouses-marts-lakes-s4",
+          "text": "Data marts can be dependent on a warehouse, independent of it, or a hybrid of both."
+        },
+        {
+          "id": "coursera-ibm-de-m2-warehouses-marts-lakes-s5",
+          "text": "A data lake stores all types of data in their native format without a predefined schema."
+        },
+        {
+          "id": "coursera-ibm-de-m2-warehouses-marts-lakes-s6",
+          "text": "A well-run data lake keeps data classified and protected, so it does not become a dumping ground."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-lakehouses",
+      "title": "IBM DE · M2 · Data lakehouses",
+      "text": "A data lake is like a loading dock, fast and cheap for receiving everything. A data warehouse is like organized freezers, fast to use but expensive to run. A neglected data lake can turn into a data swamp full of duplicate, missing or stale data. Warehouses are costly and handle semi-structured and unstructured data poorly. A data lakehouse combines the low cost and flexibility of a lake with the performance of a warehouse.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-lakehouses-s1",
+          "text": "A data lake is like a loading dock, fast and cheap for receiving everything."
+        },
+        {
+          "id": "coursera-ibm-de-m2-lakehouses-s2",
+          "text": "A data warehouse is like organized freezers, fast to use but expensive to run."
+        },
+        {
+          "id": "coursera-ibm-de-m2-lakehouses-s3",
+          "text": "A neglected data lake can turn into a data swamp full of duplicate, missing or stale data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-lakehouses-s4",
+          "text": "Warehouses are costly and handle semi-structured and unstructured data poorly."
+        },
+        {
+          "id": "coursera-ibm-de-m2-lakehouses-s5",
+          "text": "A data lakehouse combines the low cost and flexibility of a lake with the performance of a warehouse."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-choosing-repository",
+      "title": "IBM DE · M2 · Choosing a data repository",
+      "text": "The right repository depends on the use case, the data type and whether the schema is known. Performance, data volume, streaming versus data at rest, and encryption needs also matter. Compatibility with existing tools, security and especially scalability should guide the choice. Team skills, cost and hosting options like AWS RDS or Aurora are also important. A relational database is often enough, while MongoDB or Cassandra suit huge daily data volumes. Neo4j suits highly connected data, and Hadoop suits analysis of petabytes of data.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-choosing-repository-s1",
+          "text": "The right repository depends on the use case, the data type and whether the schema is known."
+        },
+        {
+          "id": "coursera-ibm-de-m2-choosing-repository-s2",
+          "text": "Performance, data volume, streaming versus data at rest, and encryption needs also matter."
+        },
+        {
+          "id": "coursera-ibm-de-m2-choosing-repository-s3",
+          "text": "Compatibility with existing tools, security and especially scalability should guide the choice."
+        },
+        {
+          "id": "coursera-ibm-de-m2-choosing-repository-s4",
+          "text": "Team skills, cost and hosting options like AWS RDS or Aurora are also important."
+        },
+        {
+          "id": "coursera-ibm-de-m2-choosing-repository-s5",
+          "text": "A relational database is often enough, while MongoDB or Cassandra suit huge daily data volumes."
+        },
+        {
+          "id": "coursera-ibm-de-m2-choosing-repository-s6",
+          "text": "Neo4j suits highly connected data, and Hadoop suits analysis of petabytes of data."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-etl-elt-pipelines",
+      "title": "IBM DE · M2 · ETL, ELT and data pipelines",
+      "text": "ETL stands for extract, transform and load, an automated process that makes raw data ready for analysis. Extraction can run in batches on a schedule or as a real-time stream with tools like Kafka. Transformation standardizes formats, removes duplicates, filters, enriches data and applies business rules. Loading can be an initial load, an incremental load of changes, or a full refresh. ELT loads raw data into the target first, often a data lake, and transforms it there. ELT suits big data and exploratory analysis because you only transform what you need. A data pipeline covers the whole data journey, and tools like Apache Beam, Airflow and Dataflow build them.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-etl-elt-pipelines-s1",
+          "text": "ETL stands for extract, transform and load, an automated process that makes raw data ready for analysis."
+        },
+        {
+          "id": "coursera-ibm-de-m2-etl-elt-pipelines-s2",
+          "text": "Extraction can run in batches on a schedule or as a real-time stream with tools like Kafka."
+        },
+        {
+          "id": "coursera-ibm-de-m2-etl-elt-pipelines-s3",
+          "text": "Transformation standardizes formats, removes duplicates, filters, enriches data and applies business rules."
+        },
+        {
+          "id": "coursera-ibm-de-m2-etl-elt-pipelines-s4",
+          "text": "Loading can be an initial load, an incremental load of changes, or a full refresh."
+        },
+        {
+          "id": "coursera-ibm-de-m2-etl-elt-pipelines-s5",
+          "text": "ELT loads raw data into the target first, often a data lake, and transforms it there."
+        },
+        {
+          "id": "coursera-ibm-de-m2-etl-elt-pipelines-s6",
+          "text": "ELT suits big data and exploratory analysis because you only transform what you need."
+        },
+        {
+          "id": "coursera-ibm-de-m2-etl-elt-pipelines-s7",
+          "text": "A data pipeline covers the whole data journey, and tools like Apache Beam, Airflow and Dataflow build them."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-integration-platforms",
+      "title": "IBM DE · M2 · Data integration platforms",
+      "text": "Gartner defines data integration as the practices and tools to ingest, transform, combine and provision data. Data integration creates the unified view, a pipeline delivers it, and ETL is one process inside it. Modern platforms offer prebuilt connectors and support both batch and streaming data. They also handle data quality, governance and security across single, multi-cloud and hybrid setups. Examples include IBM Cloud Pak for Data, IBM InfoSphere DataStage, Talend, Informatica, SAP and Oracle.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-integration-platforms-s1",
+          "text": "Gartner defines data integration as the practices and tools to ingest, transform, combine and provision data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-integration-platforms-s2",
+          "text": "Data integration creates the unified view, a pipeline delivers it, and ETL is one process inside it."
+        },
+        {
+          "id": "coursera-ibm-de-m2-integration-platforms-s3",
+          "text": "Modern platforms offer prebuilt connectors and support both batch and streaming data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-integration-platforms-s4",
+          "text": "They also handle data quality, governance and security across single, multi-cloud and hybrid setups."
+        },
+        {
+          "id": "coursera-ibm-de-m2-integration-platforms-s5",
+          "text": "Examples include IBM Cloud Pak for Data, IBM InfoSphere DataStage, Talend, Informatica, SAP and Oracle."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-popular-tools",
+      "title": "IBM DE · M2 · Popular data tools",
+      "text": "Common data stores include MySQL, MongoDB, Cassandra and Neo4j, and Python is essential. Airflow orchestrates pipelines, Spark processes big data and Kafka handles streaming data. Talend is popular for ETL, while BeautifulSoup and Scrapy are used for web scraping. Coursera itself uses Amazon Redshift as its warehouse and Amazon S3 as its data lake. Strong data fundamentals let you learn any new tool quickly, so keep learning.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-popular-tools-s1",
+          "text": "Common data stores include MySQL, MongoDB, Cassandra and Neo4j, and Python is essential."
+        },
+        {
+          "id": "coursera-ibm-de-m2-popular-tools-s2",
+          "text": "Airflow orchestrates pipelines, Spark processes big data and Kafka handles streaming data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-popular-tools-s3",
+          "text": "Talend is popular for ETL, while BeautifulSoup and Scrapy are used for web scraping."
+        },
+        {
+          "id": "coursera-ibm-de-m2-popular-tools-s4",
+          "text": "Coursera itself uses Amazon Redshift as its warehouse and Amazon S3 as its data lake."
+        },
+        {
+          "id": "coursera-ibm-de-m2-popular-tools-s5",
+          "text": "Strong data fundamentals let you learn any new tool quickly, so keep learning."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-big-data",
+      "title": "IBM DE · M2 · Foundations of big data",
+      "text": "Big data is huge, varied and fast-moving data that needs new, scalable technology. Velocity is the speed at which data accumulates, like hours of video uploaded every minute. Volume is the sheer size of data, with quintillions of bytes created every day. Variety is the mix of text, images, video, audio and IoT data. Veracity is the quality and accuracy of data, and value is the benefit you get from it. Traditional tools cannot cope, so big data relies on distributed computing like Hadoop and Spark.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-big-data-s1",
+          "text": "Big data is huge, varied and fast-moving data that needs new, scalable technology."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-s2",
+          "text": "Velocity is the speed at which data accumulates, like hours of video uploaded every minute."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-s3",
+          "text": "Volume is the sheer size of data, with quintillions of bytes created every day."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-s4",
+          "text": "Variety is the mix of text, images, video, audio and IoT data."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-s5",
+          "text": "Veracity is the quality and accuracy of data, and value is the benefit you get from it."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-s6",
+          "text": "Traditional tools cannot cope, so big data relies on distributed computing like Hadoop and Spark."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-hadoop-spark",
+      "title": "IBM DE · M2 · Hadoop, HDFS, Hive and Spark",
+      "text": "Hadoop is a Java framework for distributed storage and processing across a cluster of nodes. HDFS splits large files across nodes and keeps two extra copies of each block for fault tolerance. Data locality moves the computation to where the data lives, which reduces network traffic. Hive is a data warehouse on top of Hadoop that lets you query data with SQL. Hive has high latency and suits ETL and reporting, not transactions. Spark uses in-memory processing, making it very fast for streaming, machine learning and ETL.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-hadoop-spark-s1",
+          "text": "Hadoop is a Java framework for distributed storage and processing across a cluster of nodes."
+        },
+        {
+          "id": "coursera-ibm-de-m2-hadoop-spark-s2",
+          "text": "HDFS splits large files across nodes and keeps two extra copies of each block for fault tolerance."
+        },
+        {
+          "id": "coursera-ibm-de-m2-hadoop-spark-s3",
+          "text": "Data locality moves the computation to where the data lives, which reduces network traffic."
+        },
+        {
+          "id": "coursera-ibm-de-m2-hadoop-spark-s4",
+          "text": "Hive is a data warehouse on top of Hadoop that lets you query data with SQL."
+        },
+        {
+          "id": "coursera-ibm-de-m2-hadoop-spark-s5",
+          "text": "Hive has high latency and suits ETL and reporting, not transactions."
+        },
+        {
+          "id": "coursera-ibm-de-m2-hadoop-spark-s6",
+          "text": "Spark uses in-memory processing, making it very fast for streaming, machine learning and ETL."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    },
+    {
+      "id": "coursera-ibm-de-m2-big-data-impact",
+      "title": "IBM DE · M2 · Impact of big data on data engineering",
+      "text": "Big data made data engineering a richer field and opened many new job opportunities. Relational databases stopped being a one-size-fits-all solution for every workload. New systems like BigTable, Cassandra, graph databases and Hadoop MapReduce filled the gaps. Storage itself is no longer the main problem, so companies now keep huge amounts of data.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 2"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m2-big-data-impact-s1",
+          "text": "Big data made data engineering a richer field and opened many new job opportunities."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-impact-s2",
+          "text": "Relational databases stopped being a one-size-fits-all solution for every workload."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-impact-s3",
+          "text": "New systems like BigTable, Cassandra, graph databases and Hadoop MapReduce filled the gaps."
+        },
+        {
+          "id": "coursera-ibm-de-m2-big-data-impact-s4",
+          "text": "Storage itself is no longer the main problem, so companies now keep huge amounts of data."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028311,
+      "updatedAt": 1797097028311
+    }
+  ],
+  "palaces": [],
+  "audio": [],
+  "activity": []
+}

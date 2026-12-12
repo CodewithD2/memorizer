@@ -1,0 +1,244 @@
+{
+  "format": "memorizer-backup",
+  "version": 1,
+  "exportedAt": 1797097028336,
+  "pieces": [
+    {
+      "id": "coursera-ibm-de-m3-platform-layers",
+      "title": "IBM DE · M3 · Layers of a data platform",
+      "text": "A data platform is built in layers, each with its own job. The ingestion layer connects to sources and brings data in, by batch or stream, with tools like Kafka and Kinesis. The storage and integration layer stores data and must be reliable, scalable, fast and cost-efficient. The processing layer runs validations, transformations and business logic on the data. The analysis and UI layer delivers data to users through SQL, APIs and dashboards like Tableau and Power BI. The data pipeline layer spans the other layers and keeps data flowing, using tools like Airflow.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 3"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m3-platform-layers-s1",
+          "text": "A data platform is built in layers, each with its own job."
+        },
+        {
+          "id": "coursera-ibm-de-m3-platform-layers-s2",
+          "text": "The ingestion layer connects to sources and brings data in, by batch or stream, with tools like Kafka and Kinesis."
+        },
+        {
+          "id": "coursera-ibm-de-m3-platform-layers-s3",
+          "text": "The storage and integration layer stores data and must be reliable, scalable, fast and cost-efficient."
+        },
+        {
+          "id": "coursera-ibm-de-m3-platform-layers-s4",
+          "text": "The processing layer runs validations, transformations and business logic on the data."
+        },
+        {
+          "id": "coursera-ibm-de-m3-platform-layers-s5",
+          "text": "The analysis and UI layer delivers data to users through SQL, APIs and dashboards like Tableau and Power BI."
+        },
+        {
+          "id": "coursera-ibm-de-m3-platform-layers-s6",
+          "text": "The data pipeline layer spans the other layers and keeps data flowing, using tools like Airflow."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028336,
+      "updatedAt": 1797097028336
+    },
+    {
+      "id": "coursera-ibm-de-m3-processing-tasks",
+      "title": "IBM DE · M3 · Processing tasks on a data platform",
+      "text": "Structuring changes the form and schema of data, for example with joins and unions. Normalization removes redundancy and inconsistency from the data. Denormalization merges tables into one so that reporting queries run faster. Data cleaning fixes errors so the data can be trusted. Tools for this work include OpenRefine, Google DataPrep, Trifacta, and Python or R libraries.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 3"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m3-processing-tasks-s1",
+          "text": "Structuring changes the form and schema of data, for example with joins and unions."
+        },
+        {
+          "id": "coursera-ibm-de-m3-processing-tasks-s2",
+          "text": "Normalization removes redundancy and inconsistency from the data."
+        },
+        {
+          "id": "coursera-ibm-de-m3-processing-tasks-s3",
+          "text": "Denormalization merges tables into one so that reporting queries run faster."
+        },
+        {
+          "id": "coursera-ibm-de-m3-processing-tasks-s4",
+          "text": "Data cleaning fixes errors so the data can be trusted."
+        },
+        {
+          "id": "coursera-ibm-de-m3-processing-tasks-s5",
+          "text": "Tools for this work include OpenRefine, Google DataPrep, Trifacta, and Python or R libraries."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028336,
+      "updatedAt": 1797097028336
+    },
+    {
+      "id": "coursera-ibm-de-m3-data-store-design",
+      "title": "IBM DE · M3 · Choosing and designing a data store",
+      "text": "Structured data fits a relational database, while semi-structured and unstructured data fit NoSQL stores. Raw data in its native format belongs in a data lake, and big data needs a big data repository. Transactional systems need fast reads and writes, while analytical systems need complex queries on historical data. Scalability is the ability of a data store to handle growing data, workloads and users. Normalization helps transactional systems but can slow down analytical queries. A good store also offers performance, availability, integrity and recoverability.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 3"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m3-data-store-design-s1",
+          "text": "Structured data fits a relational database, while semi-structured and unstructured data fit NoSQL stores."
+        },
+        {
+          "id": "coursera-ibm-de-m3-data-store-design-s2",
+          "text": "Raw data in its native format belongs in a data lake, and big data needs a big data repository."
+        },
+        {
+          "id": "coursera-ibm-de-m3-data-store-design-s3",
+          "text": "Transactional systems need fast reads and writes, while analytical systems need complex queries on historical data."
+        },
+        {
+          "id": "coursera-ibm-de-m3-data-store-design-s4",
+          "text": "Scalability is the ability of a data store to handle growing data, workloads and users."
+        },
+        {
+          "id": "coursera-ibm-de-m3-data-store-design-s5",
+          "text": "Normalization helps transactional systems but can slow down analytical queries."
+        },
+        {
+          "id": "coursera-ibm-de-m3-data-store-design-s6",
+          "text": "A good store also offers performance, availability, integrity and recoverability."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028336,
+      "updatedAt": 1797097028336
+    },
+    {
+      "id": "coursera-ibm-de-m3-privacy-governance",
+      "title": "IBM DE · M3 · Privacy and governance in data store design",
+      "text": "Privacy, security and governance need a layered strategy of access control, encryption and monitoring. Regulations like GDPR, CCPA and HIPAA set rules for how personal data is handled. These protections must be built into the design from the start, not patched on later.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 3"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m3-privacy-governance-s1",
+          "text": "Privacy, security and governance need a layered strategy of access control, encryption and monitoring."
+        },
+        {
+          "id": "coursera-ibm-de-m3-privacy-governance-s2",
+          "text": "Regulations like GDPR, CCPA and HIPAA set rules for how personal data is handled."
+        },
+        {
+          "id": "coursera-ibm-de-m3-privacy-governance-s3",
+          "text": "These protections must be built into the design from the start, not patched on later."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028336,
+      "updatedAt": 1797097028336
+    },
+    {
+      "id": "coursera-ibm-de-m3-cia-triad",
+      "title": "IBM DE · M3 · The CIA triad",
+      "text": "The CIA triad is the core model of information security. Confidentiality means preventing unauthorized access to data and resources. Integrity means making sure resources are trustworthy and have not been tampered with. Availability means authorized users can reach resources whenever they need them.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 3"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m3-cia-triad-s1",
+          "text": "The CIA triad is the core model of information security."
+        },
+        {
+          "id": "coursera-ibm-de-m3-cia-triad-s2",
+          "text": "Confidentiality means preventing unauthorized access to data and resources."
+        },
+        {
+          "id": "coursera-ibm-de-m3-cia-triad-s3",
+          "text": "Integrity means making sure resources are trustworthy and have not been tampered with."
+        },
+        {
+          "id": "coursera-ibm-de-m3-cia-triad-s4",
+          "text": "Availability means authorized users can reach resources whenever they need them."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028336,
+      "updatedAt": 1797097028336
+    },
+    {
+      "id": "coursera-ibm-de-m3-security-levels",
+      "title": "IBM DE · M3 · Levels of security",
+      "text": "Physical security covers building access, round-the-clock surveillance, backup power, cooling and a safe location. Network security uses firewalls, network access control, segmentation, secure protocols and intrusion detection. Application security builds in threat modeling, secure design, secure coding and security testing before release. Data security relies on authentication to verify who you are and authorization to decide what you can access. Data at rest is protected with encryption, and data in transit is protected with HTTPS and TLS. Security monitoring keeps a full audit history and sends alerts so teams can respond in time.",
+      "tags": [
+        "كورسيرا",
+        "IBM Data Engineering",
+        "Module 3"
+      ],
+      "segments": [
+        {
+          "id": "coursera-ibm-de-m3-security-levels-s1",
+          "text": "Physical security covers building access, round-the-clock surveillance, backup power, cooling and a safe location."
+        },
+        {
+          "id": "coursera-ibm-de-m3-security-levels-s2",
+          "text": "Network security uses firewalls, network access control, segmentation, secure protocols and intrusion detection."
+        },
+        {
+          "id": "coursera-ibm-de-m3-security-levels-s3",
+          "text": "Application security builds in threat modeling, secure design, secure coding and security testing before release."
+        },
+        {
+          "id": "coursera-ibm-de-m3-security-levels-s4",
+          "text": "Data security relies on authentication to verify who you are and authorization to decide what you can access."
+        },
+        {
+          "id": "coursera-ibm-de-m3-security-levels-s5",
+          "text": "Data at rest is protected with encryption, and data in transit is protected with HTTPS and TLS."
+        },
+        {
+          "id": "coursera-ibm-de-m3-security-levels-s6",
+          "text": "Security monitoring keeps a full audit history and sends alerts so teams can respond in time."
+        }
+      ],
+      "settings": {},
+      "progress": {
+        "stepIdx": 0
+      },
+      "tests": [],
+      "createdAt": 1797097028336,
+      "updatedAt": 1797097028336
+    }
+  ],
+  "palaces": [],
+  "audio": [],
+  "activity": []
+}
