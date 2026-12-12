@@ -389,3 +389,17 @@ label.check input { width: auto; }
 .ra-seg small { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
 .ra-seg .nudge { display: flex; flex: none; }
 .ra-seg .nudge .btn { padding: 2px 6px; min-height: 30px; }
+
+/* شريط التدريب السريع: أردد ولا أسمع بس + عدد التكرارات */
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 10px; }
+.quick:empty { display: none; }
+.segbtns { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+.segbtns button { border: 0; background: none; color: var(--muted); font: inherit; font-size: .9rem; padding: 7px 12px; cursor: pointer; }
+.segbtns button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.steppers { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.stepper { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); }
+.stepper span { font-weight: 600; }
+.stepper .btn.small { min-width: 34px; padding: 4px 0; font-size: 1.1rem; }
+.stepper b { min-width: 2.4em; text-align: center; color: var(--ink); }
+.bgnote { flex-basis: 100%; margin: 0; font-size: .82rem; color: var(--muted); }
+.bgnote.ok { color: var(--good); }

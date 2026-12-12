@@ -38,6 +38,38 @@ export class Speaker {
     });
   }
 
+  // تشغيل ملف خطوة كامل (من track.js) من نقطة معيّنة، مع متابعة الوقت
+  playTrack(url, { rate = 1, startAt = 0, onTime } = {}) {
+    return new Promise((resolve) => {
+      const a = this.audio;
+      const clear = () => { a.ontimeupdate = null; a.onloadedmetadata = null; };
+      a.onended = () => { clear(); resolve(true); };
+      a.onerror = () => { clear(); resolve(false); };
+      this.cancelFn = () => { clear(); resolve(false); };
+      a.ontimeupdate = onTime ? () => onTime(a.currentTime) : null;
+      a.src = url;
+      a.preservesPitch = true;
+      a.onloadedmetadata = () => {
+        a.onloadedmetadata = null;
+        if (startAt > 0) { try { a.currentTime = startAt; } catch { /* ignore */ } }
+      };
+      a.playbackRate = rate;
+      a.defaultPlaybackRate = rate;
+      a.play().catch(() => { clear(); resolve(false); });
+    });
+  }
+
+  // صوت شبه صامت بيلف وقت الصوت الآلي عشان الصفحة متتجمّدش والشاشة مقفولة
+  keepAlive(on, url) {
+    if (on) {
+      if (!this.keep) { this.keep = new Audio(); this.keep.loop = true; }
+      this.keep.src = url;
+      this.keep.play().catch(() => {});
+    } else if (this.keep) {
+      this.keep.pause();
+    }
+  }
+
   async speak(text, rate = 1) {
     this.noVoice = false;
     if (!('speechSynthesis' in window)) { this.noVoice = true; return false; }

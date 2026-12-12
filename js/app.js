@@ -15,6 +15,7 @@ import { viewPalaces, viewPalace, viewLoci, viewWalk } from './palace.js';
 import { viewGraph } from './graph.js';
 import { viewBackup, backupOverdue, lastBackup } from './backup.js';
 import { viewRecordAll } from './recordall.js';
+import { trackSupported, decodePcm, renderStep, repStart, entryAt, gapSeconds, keepAliveUrl } from './track.js';
 
 const speaker = new Speaker();
 const fmtSec = (s) => `${(s || 0).toFixed(1)} ث`;
@@ -384,6 +385,7 @@ async function viewPractice(id) {
     <main class="wrap practice">
       <section id="settings" class="settings" hidden></section>
       <div id="notice"></div>
+      <section id="quick" class="quick"></section>
       <div id="chips" class="chips"></div>
       <section id="stage" class="stage"></section>
       <div id="controls" class="controls"></div>
@@ -393,6 +395,12 @@ async function viewPractice(id) {
   const $controls = $app.querySelector('#controls');
   const $settings = $app.querySelector('#settings');
   const $notice = $app.querySelector('#notice');
+  const $quick = $app.querySelector('#quick');
+
+  // كل الجمل متسجّلة؟ يبقى نشغّل كل خطوة كملف صوت واحد ويكمّل والشاشة مقفولة
+  let trackBroken = false;
+  const canTrack = () => !trackBroken && st.source === 'auto' && trackSupported()
+    && piece.segments.every((s) => blobs[s.id]);
 
   // لو فيه جمل هتتقري بصوت آلي ومفيش صوت للغة دي — قول بوضوح بدل السكوت
   const renderNotice = () => {
@@ -501,11 +509,15 @@ async function viewPractice(id) {
         <label><span>السرعة</span><select name="rate">
           ${[0.75, 0.9, 1, 1.25, 1.5].map((r) => opt(r, `${r}×`, st.rate)).join('')}
         </select></label>
-        <label><span>وقت الترديد بعد كل تكرار</span><select name="gapMode">
+        <label class="wide"><span>طريقة التدريب</span><select name="mode">
+          ${opt('echo', '🗣 أسمع وأردد وراه', st.mode)}
+          ${opt('listen', '🎧 أسمع بس (من غير وقت ترديد)', st.mode)}
+        </select></label>
+        <label class="${st.mode === 'listen' ? 'dim' : ''}"><span>وقت الترديد بعد كل تكرار</span><select name="gapMode">
           ${opt('echo', 'بطول اللي اتقال (عشان أردد وراه)', st.gapMode)}
           ${opt('fixed', 'عدد ثواني ثابت', st.gapMode)}
         </select></label>
-        <label class="${st.gapMode === 'fixed' ? '' : 'dim'}"><span>الثواني</span><input type="number" name="gapSec" min="0" max="30" step="0.5" value="${st.gapSec}"></label>
+        <label class="${st.gapMode === 'fixed' && st.mode !== 'listen' ? '' : 'dim'}"><span>الثواني</span><input type="number" name="gapSec" min="0" max="30" step="0.5" value="${st.gapSec}"></label>
         <label class="wide"><span>عرض النص</span><select name="display">
           ${opt('auto', 'يختفي تدريجياً: كامل ← أول حرف ← مخفي', st.display)}
           ${opt('full', 'كامل دايماً', st.display)}
@@ -516,7 +528,55 @@ async function viewPractice(id) {
       <p class="hint">الخطة: ${plan.length} خطوة · حوالي ${totalReps(plan)} تكرار جملة</p>`;
   };
 
+  // شريط سريع فوق: أردد ولا أسمع بس + عدد التكرارات
+  const renderQuick = () => {
+    const manual = st.source === 'manual';
+    const stepper = (k, label) => `
+      <div class="stepper"><span>${label}</span>
+        <button class="btn small" data-act="inc" data-k="${k}" data-d="-1" ${st[k] <= 1 ? 'disabled' : ''} aria-label="أقل">−</button>
+        <b>${st[k]}×</b>
+        <button class="btn small" data-act="inc" data-k="${k}" data-d="1" ${st[k] >= 30 ? 'disabled' : ''} aria-label="أكتر">+</button>
+      </div>`;
+    const bg = manual ? '' : canTrack()
+      ? '<p class="bgnote ok">🔒 تقدر تقفل الشاشة، الصوت هيكمّل لوحده (وتتحكم فيه من شاشة القفل).</p>'
+      : `<p class="bgnote">🔒 الصوت الآلي ممكن يقف لما تقفل الشاشة على بعض الموبايلات (خصوصاً آيفون).
+          عشان يكمّل مضمون والشاشة مقفولة <a href="#/record/${piece.id}">سجّل الجمل بصوتك</a>${st.source === 'tts' ? ' وخلّي الصوت «تسجيلي» من الإعدادات' : ''}.</p>`;
+    $quick.innerHTML = `
+      ${manual ? '' : `<div class="segbtns" role="group" aria-label="طريقة التدريب">
+        <button class="${st.mode !== 'listen' ? 'on' : ''}" data-act="mode" data-v="echo">🗣 أسمع وأردد</button>
+        <button class="${st.mode === 'listen' ? 'on' : ''}" data-act="mode" data-v="listen">🎧 أسمع بس</button>
+      </div>`}
+      <div class="steppers">${stepper('segReps', 'تكرار الجملة')}${n > 1 ? stepper('comboReps', 'تكرار الربط') : ''}</div>
+      ${bg}`;
+  };
+
   const renderAll = () => { renderChips(); renderStage(); renderControls(); };
+
+  // لوحة التحكم في شاشة القفل / النوتيفيكيشن
+  const ms = 'mediaSession' in navigator ? navigator.mediaSession : null;
+  const updateMedia = () => {
+    if (!ms) return;
+    try {
+      const s = plan[Math.min(stepIdx, plan.length - 1)];
+      ms.metadata = new MediaMetadata({
+        title: piece.title,
+        artist: phase === 'done' ? 'خلّصت 🎉' : `${stepLabel(s, n)} · خطوة ${stepIdx + 1} من ${plan.length}`,
+        album: 'الميمورايزر',
+        artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
+      });
+      ms.playbackState = playing ? 'playing' : 'paused';
+    } catch { /* ignore */ }
+  };
+  const setMediaHandlers = (on) => {
+    if (!ms) return;
+    const h = {
+      play: () => { if (!playing) run(); },
+      pause: () => { if (playing) pause(); },
+      nexttrack: () => jump(stepIdx + 1),
+      previoustrack: () => jump(stepIdx - 1),
+    };
+    for (const [k, fn] of Object.entries(h)) { try { ms.setActionHandler(k, on ? fn : null); } catch { /* ignore */ } }
+  };
 
   const saveProgress = () => {
     piece.progress = { ...piece.progress, stepIdx, completed: false, lastAt: Date.now() };
@@ -544,6 +604,8 @@ async function viewPractice(id) {
     playing = false;
     active = -1;
     releaseWake();
+    speaker.keepAlive(false);
+    updateMedia();
     piece.progress = { stepIdx: 0, completed: true, sessions: (piece.progress.sessions || 0) + 1, lastAt: Date.now() };
     if (!piece.srs) piece.srs = newSrs();
     markActivity();
@@ -551,11 +613,59 @@ async function viewPractice(id) {
     renderAll();
   };
 
+  // تشغيل بالملفات: كل خطوة ملف واحد، والخطوة الجاية بتتجهّز وإحنا بنسمع اللي قبلها
+  const runTrack = async (my) => {
+    const getPcm = (i) => decodePcm(blobs[piece.segments[i].id]);
+    const opts = () => ({ rate: st.rate, mode: st.mode, gapMode: st.gapMode, gapSec: st.gapSec });
+    const prep = (k) => renderStep(plan[k], getPcm, opts());
+    let next = prep(stepIdx);
+    let shown = '';
+    while (stepIdx < plan.length) {
+      let tr;
+      try { tr = await next; } catch { tr = null; }
+      if (my !== runId) { if (tr) URL.revokeObjectURL(tr.url); return 'stopped'; }
+      if (!tr) { trackBroken = true; return 'fallback'; } // التسجيل مش بيتفك على المتصفح ده — نرجع للطريقة العادية
+      next = stepIdx + 1 < plan.length ? prep(stepIdx + 1) : null;
+      if (next) next.catch(() => {});
+      phase = 'play';
+      updateMedia();
+      renderAll();
+      const ok = await speaker.playTrack(tr.url, {
+        rate: st.rate,
+        startAt: rep > 0 ? repStart(tr, rep) : 0,
+        onTime: (time) => {
+          const e = entryAt(tr, time);
+          if (!e) return;
+          rep = e.rep; active = e.seg; phase = e.phase; gapMs = e.gapMs || 0;
+          const key = `${rep}|${active}|${phase}`;
+          if (key !== shown && !document.hidden) { shown = key; renderStage(); }
+        },
+      });
+      URL.revokeObjectURL(tr.url);
+      if (my !== runId) { next?.then((x) => URL.revokeObjectURL(x.url), () => {}); return 'stopped'; }
+      if (!ok) { next?.then((x) => URL.revokeObjectURL(x.url), () => {}); trackBroken = true; return 'fallback'; }
+      rep = 0;
+      active = -1;
+      stepIdx++;
+      if (stepIdx < plan.length) saveProgress();
+    }
+    return 'done';
+  };
+
   const run = async () => {
     if (phase === 'done') { stepIdx = 0; rep = 0; }
     const my = ++runId;
     playing = true;
     acquireWake();
+    setMediaHandlers(true);
+    updateMedia();
+    if (canTrack()) {
+      const r = await runTrack(my);
+      if (r === 'stopped') return;
+      if (r === 'done') { finish(); return; }
+      renderQuick(); // fallback: نكمّل بالطريقة العادية تحت
+    }
+    speaker.keepAlive(true, keepAliveUrl());
     while (stepIdx < plan.length) {
       const s = plan[stepIdx];
       while (rep < s.reps) {
@@ -570,9 +680,9 @@ async function viewPractice(id) {
         }
         active = -1;
         const played = performance.now() - t0;
-        gapMs = st.gapMode === 'echo' ? Math.round(played * 1.15 + 600) : st.gapSec * 1000;
+        gapMs = Math.round(gapSeconds(played / 1000, st) * 1000);
         if (gapMs > 0) {
-          phase = 'gap';
+          phase = st.mode === 'listen' ? 'pause' : 'gap';
           renderStage();
           await speaker.wait(gapMs);
           if (my !== runId) return;
@@ -581,7 +691,7 @@ async function viewPractice(id) {
       }
       rep = 0;
       stepIdx++;
-      if (stepIdx < plan.length) saveProgress();
+      if (stepIdx < plan.length) { saveProgress(); updateMedia(); }
     }
     finish();
   };
@@ -593,6 +703,8 @@ async function viewPractice(id) {
     phase = 'idle';
     active = -1;
     releaseWake();
+    speaker.keepAlive(false);
+    updateMedia();
     renderAll();
   };
 
@@ -620,7 +732,16 @@ async function viewPractice(id) {
     active = -1; renderStage();
   };
 
-  ui.cleanup = () => { runId++; speaker.stop(); releaseWake(); speaker.releaseUrls(); };
+  // لما ترجع للشاشة بعد ما كانت مقفولة، حدّث العرض
+  const onVisible = () => { if (!document.hidden) renderAll(); };
+  document.addEventListener('visibilitychange', onVisible);
+
+  ui.cleanup = () => {
+    runId++; speaker.stop(); speaker.keepAlive(false); releaseWake(); speaker.releaseUrls();
+    setMediaHandlers(false);
+    if (ms) { try { ms.metadata = null; ms.playbackState = 'none'; } catch { /* ignore */ } }
+    document.removeEventListener('visibilitychange', onVisible);
+  };
 
   $app.onclick = (e) => {
     const b = e.target.closest('[data-act]');
@@ -638,21 +759,22 @@ async function viewPractice(id) {
       renderAll();
     } else if (act === 'again') { phase = 'idle'; stepIdx = 0; rep = 0; renderAll(); if (st.source !== 'manual') run(); }
     else if (act === 'settings') { showSettings = !showSettings; renderSettings(); }
+    else if (act === 'mode') setSetting('mode', b.dataset.v);
+    else if (act === 'inc') {
+      const k = b.dataset.k;
+      setSetting(k, Math.max(1, Math.min(30, (st[k] || 1) + Number(b.dataset.d))));
+    }
     else if (act === 'goManual') {
       if (playing) pause();
       st.source = 'manual';
       piece.settings = { ...st };
       savePiece(piece);
-      renderNotice(); renderSettings(); renderAll();
+      renderNotice(); renderQuick(); renderSettings(); renderAll();
     }
   };
 
-  $app.onchange = (e) => {
-    const el = e.target.closest('#settings [name]');
-    if (!el) return;
-    const k = el.name;
-    const v = el.type === 'number' || k === 'rate' || k === 'window' ? Number(el.value) : el.value;
-    if (el.type === 'number' && (!Number.isFinite(v) || v < Number(el.min))) { renderSettings(); return; }
+  const setSetting = (k, v) => {
+    if (st[k] === v) return;
     const was = playing;
     if (playing) pause();
     st[k] = v;
@@ -666,9 +788,20 @@ async function viewPractice(id) {
     }
     savePiece(piece);
     renderNotice();
+    renderQuick();
     renderSettings();
     renderAll();
     if (was && st.source !== 'manual') run();
+  };
+
+  $app.onchange = (e) => {
+    const el = e.target.closest('#settings [name]');
+    if (!el) return;
+    const k = el.name;
+    let v = el.type === 'number' || k === 'rate' || k === 'window' ? Number(el.value) : el.value;
+    if (el.type === 'number' && (!Number.isFinite(v) || v < Number(el.min))) { renderSettings(); return; }
+    if (el.type === 'number' && el.max) v = Math.min(v, Number(el.max));
+    setSetting(k, v);
   };
 
   // اضغط مطوّل على النص = بصّة
@@ -677,8 +810,10 @@ async function viewPractice(id) {
   $app.onpointercancel = $app.onpointerup;
 
   renderNotice();
+  renderQuick();
   renderSettings();
   renderAll();
+  updateMedia();
 }
 
 /* ───────────── الاختبار ───────────── */

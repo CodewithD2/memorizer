@@ -7,6 +7,7 @@ export const DEFAULTS = {
   comboReps: 2,       // تكرار كل تجميعة
   source: 'auto',     // auto: تسجيلي ولو مفيش صوت آلي | tts: صوت آلي | manual: من غير صوت
   rate: 1,
+  mode: 'echo',       // echo: أسمع وأردد وراه | listen: أسمع بس (من غير وقت ترديد)
   gapMode: 'echo',    // echo: وقت أردد فيه بطول اللي اتقال | fixed: ثواني ثابتة
   gapSec: 2,
   display: 'auto',    // auto: يختفي تدريجياً | full | first | hidden
